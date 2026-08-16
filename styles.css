@@ -347,23 +347,26 @@ h1, h2, h3, h4, h5, h6 {
 /* ==========================================================================
    Header Navigation Bar
    ========================================================================== */
+/* Sticky (not fixed): the header stays in the document flow so page content —
+   the home hero in particular — always starts below it instead of underneath. */
 .main-header {
-    position: fixed;
+    position: sticky;
     top: 0;
     left: 0;
     width: 100%;
     z-index: 1000;
+    background-color: var(--bg-primary);
     transition: var(--transition-smooth);
 }
 
 .header-announcement {
     background-color: var(--text-primary);
     color: var(--bg-primary);
-    font-size: 0.7rem;
-    letter-spacing: 0.15em;
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     text-align: center;
-    padding: 8px 0;
+    padding: 6px 0;
     font-weight: 400;
 }
 
@@ -372,16 +375,14 @@ h1, h2, h3, h4, h5, h6 {
     align-items: center;
     justify-content: space-between;
     padding: 24px 60px;
-    background-color: transparent;
-    border-bottom: 1px solid transparent;
+    background-color: var(--bg-primary);
+    border-bottom: 1px solid var(--border-color);
     transition: var(--transition-smooth);
 }
 
 .main-header.scrolled .header-container {
-    background-color: var(--glass-bg);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-    border-bottom: 1px solid var(--glass-border);
+    background-color: var(--bg-primary);
+    border-bottom: 1px solid var(--border-color);
     padding: 16px 60px;
     box-shadow: var(--shadow-subtle);
 }
@@ -2740,7 +2741,7 @@ h1, h2, h3, h4, h5, h6 {
 body.home-page { background: #F7F5F1; }
 
 .vt-home { background: #F7F5F1; color: #111111; overflow: hidden; }
-.vt-home a { color: inherit; }
+.vt-home a:not(.vt-hero-cta) { color: inherit; }
 
 /* ---------------- Shared section rhythm ---------------- */
 .vt-section-inner { max-width: 1440px; margin: 0 auto; padding: 0 clamp(20px, 6vw, 68px); }
@@ -2748,27 +2749,36 @@ body.home-page { background: #F7F5F1; }
 .vt-link { display: inline-flex; align-items: center; gap: 10px; font-size: .72rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: #111111; border-bottom: 1px solid #111111; padding-bottom: 5px; transition: gap .3s ease, opacity .3s ease; }
 .vt-link:hover { gap: 16px; }
 
-/* ---------------- Hero ---------------- */
-.vt-hero { padding: clamp(14px, 1.8vw, 22px) 0 clamp(18px, 2.2vw, 28px); }
-.vt-hero-inner { max-width: 1440px; margin: 0 auto; padding: 0 clamp(20px, 6vw, 68px); display: grid; grid-template-columns: .82fr 1.18fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
+/* ---------------- Hero (compact, two-column editorial) ---------------- */
+.vt-hero { padding: clamp(22px, 2.4vw, 36px) 0 clamp(24px, 2.8vw, 42px); }
+.vt-hero-inner { max-width: 1320px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 60px); display: grid; grid-template-columns: 40fr 60fr; gap: clamp(28px, 4vw, 56px); align-items: center; }
 .vt-hero-text { position: relative; }
-.vt-hero-text h1 { font-family: var(--font-serif); font-weight: 600; font-size: clamp(2.1rem, 3.2vw, 3.1rem); line-height: 1.04; letter-spacing: -.01em; color: #111111; margin: 0 0 14px; }
+.vt-hero-text h1 { font-family: var(--font-serif); font-weight: 600; font-size: clamp(2.2rem, 3.6vw, 3.4rem); line-height: 1.05; letter-spacing: -.01em; text-transform: none; color: #111111; margin: 0 0 14px; }
 .vt-hero-copy { font-family: var(--font-sans); font-size: .85rem; line-height: 1.55; color: #555555; max-width: 340px; margin: 0 0 20px; }
 .vt-hero-cta { display: inline-flex; align-items: center; gap: 14px; background: #111111; color: #ffffff; padding: 12px 26px; font-size: .7rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; border-radius: 2px; transition: background .3s ease, transform .3s ease; }
 .vt-hero-cta:hover { background: #333333; transform: translateY(-2px); }
 .vt-hero-slide-index { display: flex; align-items: center; gap: 10px; margin-top: 22px; font-size: .66rem; letter-spacing: .14em; color: #999999; }
 .vt-hero-slide-index i { display: block; width: 34px; height: 1px; background: #cfcac0; }
-.vt-hero-media { position: relative; border-radius: 4px; overflow: hidden; aspect-ratio: 16 / 9; background: #efece5; }
+.vt-hero-media { position: relative; border-radius: 4px; overflow: hidden; aspect-ratio: 16 / 10; background: #efece5; }
 .vt-hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block; }
 
-@media (min-width: 992px) {
-    .vt-hero-inner { max-height: 58vh; }
-    .vt-hero-media { max-height: 58vh; }
+@media (min-width: 861px) {
+    /* Keeps the hero short enough that "New In" is reached without scrolling far */
+    .vt-hero-media { max-height: min(42vh, 390px); }
 }
 
-@media (max-width: 991px) {
-    .vt-hero-inner { grid-template-columns: 1fr; gap: 30px; }
-    .vt-hero-media { order: -1; aspect-ratio: 4 / 3; max-height: none; }
+/* Tablet keeps the two-column composition, just tighter */
+@media (max-width: 991px) and (min-width: 861px) {
+    .vt-hero-inner { gap: 28px; }
+    .vt-hero-text h1 { font-size: clamp(1.9rem, 4vw, 2.4rem); }
+    .vt-hero-copy { font-size: .8rem; }
+}
+
+/* Mobile: stack, image under the text */
+@media (max-width: 860px) {
+    .vt-hero { padding: 26px 0 30px; }
+    .vt-hero-inner { grid-template-columns: 1fr; gap: 26px; }
+    .vt-hero-media { aspect-ratio: 4 / 3; max-height: 50vh; }
     .vt-hero-copy { max-width: none; }
 }
 
@@ -2788,10 +2798,12 @@ body.home-page { background: #F7F5F1; }
 }
 
 /* ---------------- New In ---------------- */
-.vt-newin { padding: 0 0 clamp(80px, 10vw, 130px); }
-.vt-newin-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
+.vt-newin { background: #FFFFFF; padding: clamp(28px, 3.2vw, 46px) 0 clamp(56px, 7vw, 96px); }
+.vt-newin .vt-section-inner { max-width: 1320px; padding: 0 clamp(20px, 5vw, 60px); }
+.vt-newin-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-bottom: 26px; }
 .vt-newin-head h2 { font-family: var(--font-serif); font-weight: 600; font-size: clamp(1.7rem, 2.6vw, 2.3rem); letter-spacing: -.005em; color: #111111; margin: 0; }
-.vt-newin-track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(230px, 1fr); gap: 22px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+/* Desktop/tablet: a compact grid; mobile keeps the horizontal swipe track below. */
+.vt-newin-track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 34px 22px; }
 .vt-newin-track::-webkit-scrollbar { height: 5px; }
 .vt-newin-track::-webkit-scrollbar-thumb { background: #E8E5E0; border-radius: 10px; }
 .vt-newin-track .product-card { scroll-snap-align: start; }
@@ -2806,9 +2818,17 @@ body.home-page { background: #F7F5F1; }
 .vt-newin .product-card-actions .btn-primary { background: #111111; color: #ffffff; border-color: #111111; }
 .vt-newin .product-card-actions .btn-secondary { color: #111111; border-color: rgba(17,17,17,.35); background: rgba(255,255,255,.85); }
 
+@media (max-width: 1100px) {
+    .vt-newin-track { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 860px) {
+    .vt-newin-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 640px) {
     .vt-hero-cta { padding: 13px 24px; }
-    .vt-newin-track { grid-auto-columns: minmax(190px, 62vw); gap: 14px; }
+    .vt-newin-track { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(190px, 62vw); gap: 14px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
     .vt-edit { padding: 60px 0; }
 }
 
@@ -2841,7 +2861,6 @@ body.home-page { background: #F7F5F1; }
    header uses a high-contrast wordmark so the raster's white canvas never
    becomes a visible box over photography. */
 .brand-logo::after { content: 'CONTEMPORARY WOMENSWEAR'; display: block; margin-top: 5px; color: currentColor; font-family: var(--font-sans); font-size: .42rem; font-weight: 500; letter-spacing: .2em; opacity: .72; text-align: center; }
-.footer-logo::after { content: 'CONTEMPORARY WOMENSWEAR'; display: block; margin-top: 7px; font-family: var(--font-sans); font-size: .44rem; font-weight: 500; letter-spacing: .18em; opacity: .66; }
 
 @media (max-width: 991px) {
     .header-container { display: flex; min-height: 68px; padding: 12px 20px; }
@@ -2855,13 +2874,21 @@ body.home-page { background: #F7F5F1; }
 /* ==========================================================================
    Header: center wordmark + "Home ⇄ logo" nav-item swap
    ========================================================================== */
-.header-brand-logo { grid-column: 2; grid-row: 1; justify-self: center; display: flex; align-items: center; }
-.header-brand-logo img { height: 22px; width: auto; display: block; }
+/* logooo.png is a 1774x887 canvas whose wordmark only occupies the region
+   x 573-1226 / y 336-549. These crop windows scale that region to the wanted
+   height instead of shrinking the whole (mostly empty) canvas. */
+.header-brand-logo { grid-column: 2; grid-row: 1; justify-self: center; display: block; position: relative; width: 104px; height: 34px; overflow: hidden; }
+.header-brand-logo img { position: absolute; top: -53px; left: -91px; width: 282px; height: auto; max-width: none; display: block; }
+
+/* The artwork is black-on-white, so it is inverted on the dark theme to avoid a white plate */
+[data-theme="dark"] .header-brand-logo img,
+[data-theme="dark"] .home-logo-link-img,
+[data-theme="dark"] .footer-logo img { filter: invert(1); }
 
 .nav-item-home { display: flex; align-items: center; }
 .home-text-link { display: inline-flex; }
-.home-logo-link { display: none; align-items: center; }
-.home-logo-link-img { height: 18px; width: auto; display: block; }
+.home-logo-link { display: none; align-items: center; position: relative; width: 84px; height: 27px; overflow: hidden; }
+.home-logo-link-img { position: absolute; top: -43px; left: -74px; width: 228px; height: auto; max-width: none; display: block; }
 /* Every non-Home route: swap the "Home" text for the clickable wordmark, in the same nav slot */
 body:not(.home-page) .home-text-link { display: none; }
 body:not(.home-page) .home-logo-link { display: inline-flex; }
@@ -2915,4 +2942,166 @@ body:not(.home-page) .home-logo-link { display: inline-flex; }
 @keyframes fadeInOverlay {
     from { opacity: 0; }
     to   { opacity: 1; }
+}
+
+/* ==========================================================================
+   Footer — the shared footer markup had no styles, so it rendered as a
+   full-width stack with an oversized logo. Minimal editorial layout to match
+   the rest of the storefront.
+   ========================================================================== */
+.main-footer {
+    background-color: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+}
+
+.footer-newsletter {
+    padding: clamp(48px, 6vw, 80px) clamp(20px, 5vw, 60px);
+    border-bottom: 1px solid var(--border-color);
+    text-align: center;
+}
+
+.footer-newsletter-content {
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+.footer-newsletter-content h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.3rem, 2vw, 1.7rem);
+    letter-spacing: 0.06em;
+    margin-bottom: 14px;
+}
+
+.footer-newsletter-content p {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+    margin-bottom: 26px;
+}
+
+.newsletter-form {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    border-bottom: 1px solid var(--text-primary);
+}
+
+.newsletter-form input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 12px 4px;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    color: var(--text-primary);
+}
+
+.newsletter-form input:focus { outline: none; }
+
+.newsletter-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    cursor: pointer;
+    color: var(--text-primary);
+}
+
+.footer-main {
+    display: grid;
+    grid-template-columns: 1.6fr repeat(3, 1fr);
+    gap: clamp(28px, 4vw, 60px);
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: clamp(44px, 5vw, 70px) clamp(20px, 5vw, 60px);
+}
+
+.footer-col h3 {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.footer-col ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-col ul a {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    transition: var(--transition-fast);
+}
+
+.footer-col ul a:hover { color: var(--text-primary); }
+
+.footer-logo {
+    display: block;
+    position: relative;
+    width: 150px;
+    height: 49px;
+    overflow: hidden;
+}
+
+.footer-logo img {
+    position: absolute;
+    top: -77px;
+    left: -131px;
+    width: 407px;
+    height: auto;
+    max-width: none;
+    display: block;
+}
+
+.footer-about-text {
+    font-size: 0.8rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+    max-width: 320px;
+    margin: 16px 0 20px;
+}
+
+.footer-socials {
+    display: flex;
+    gap: 16px;
+}
+
+.footer-socials a {
+    color: var(--text-primary);
+    transition: var(--transition-fast);
+}
+
+.footer-socials a:hover { opacity: 0.6; }
+
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 20px clamp(20px, 5vw, 60px);
+    border-top: 1px solid var(--border-color);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+}
+
+.footer-settings {
+    display: flex;
+    gap: 20px;
+}
+
+@media (max-width: 991px) {
+    .footer-main { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 560px) {
+    .footer-main { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; }
 }
