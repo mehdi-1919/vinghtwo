@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="VINGHTWO — contemporary womenswear shaped by quiet confidence, texture, and modern elegance.">
+    <title>VINGHTWO — Contemporary Womenswear</title>
+    <link rel="icon" href="logooo.png" type="image/png">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Outfit:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Core Style -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Loading Skeleton/Overlay -->
+    <div id="page-loader" class="page-loader">
+        <div class="loader-content">
+            <img src="logooo.png" alt="VINGHTWO Logo" class="loader-logo-img">
+        </div>
+    </div>
+
+    <!-- Toast Notification Banner -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Header Navigation -->
+    <header class="main-header" id="main-header">
+        <div class="header-announcement">
+            <div class="announcement-slider">
+                <span>COMPLIMENTARY EXPRESS SHIPPING ON ORDERS OVER $300</span>
+            </div>
+        </div>
+        <div class="header-container">
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Open menu" aria-controls="nav-menu" aria-expanded="false">
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <!-- Navigation Links (left cluster: Home/Shop/New In on desktop; full menu on mobile) -->
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-links">
+                    <li class="nav-item-home">
+                        <a href="#home" class="nav-link home-text-link">Home</a>
+                        <a href="#home" class="nav-link home-logo-link" aria-label="VINGHTWO — Back to Home">
+                            <img src="logooo.png" alt="VINGHTWO" class="home-logo-link-img">
+                        </a>
+                    </li>
+                    <li><a href="#shop?category=women" class="nav-link">Shop</a></li>
+                    <li><a href="#shop" class="nav-link">New In</a></li>
+                    <!-- Duplicated on mobile only, so About/Contact remain reachable from the off-canvas menu -->
+                    <li class="nav-link-mobile-only"><a href="#about" class="nav-link">About</a></li>
+                    <li class="nav-link-mobile-only"><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <!-- Center Brand Logo — always links back Home -->
+            <a href="#home" class="header-brand-logo" id="header-brand-logo" aria-label="VINGHTWO — Back to Home">
+                <img src="logooo.png" alt="VINGHTWO">
+            </a>
+
+            <!-- Action Icons -->
+            <div class="header-actions">
+                <!-- About / Contact (desktop only — mobile versions live in the off-canvas menu) -->
+                <a href="#about" class="nav-link nav-link-desktop-only">About</a>
+                <a href="#contact" class="nav-link nav-link-desktop-only">Contact</a>
+
+                <!-- Theme Toggle -->
+                <button class="action-btn" id="theme-toggle" aria-label="Toggle Theme">
+                    <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+
+                <!-- Search -->
+                <button class="action-btn" id="search-open-btn" aria-label="Search">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </button>
+
+                <!-- Account -->
+                <a href="#dashboard" class="action-btn" id="account-btn" aria-label="User Account">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </a>
+
+                <!-- Wishlist -->
+                <a href="#wishlist" class="action-btn" id="wishlist-btn" aria-label="Wishlist">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <span class="badge" id="wishlist-count">0</span>
+                </a>
+
+                <!-- Cart -->
+                <button class="action-btn" id="cart-open-btn" aria-label="Shopping Cart">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    <span class="badge" id="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Fullscreen Search Overlay -->
+    <div class="search-overlay" id="search-overlay">
+        <button class="close-overlay-btn" id="search-close-btn" aria-label="Close Search">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+        <div class="search-content">
+            <div class="search-input-container">
+                <input type="text" id="search-input" placeholder="SEARCH COLLECTION..." autocomplete="off">
+                <button id="search-submit-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </button>
+            </div>
+            <div class="search-suggestions">
+                <h3>POPULAR SEARCHES</h3>
+                <div class="suggestion-tags">
+                    <button class="suggestion-tag" data-tag="Dress">DRESSES</button>
+                    <button class="suggestion-tag" data-tag="Knit">KNITWEAR</button>
+                    <button class="suggestion-tag" data-tag="Tailoring">TAILORING</button>
+                    <button class="suggestion-tag" data-tag="Outerwear">OUTERWEAR</button>
+                    <button class="suggestion-tag" data-tag="Accessories">ACCESSORIES</button>
+                </div>
+            </div>
+            <div class="search-results-grid" id="search-results-grid"></div>
+        </div>
+    </div>
+
+
+    <!-- Sliding Shopping Cart Drawer -->
+    <div class="cart-drawer-overlay" id="cart-drawer-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-drawer-header">
+            <h2>SHOPPING CART (<span id="cart-drawer-count">0</span>)</h2>
+            <button class="close-drawer-btn" id="cart-close-btn" aria-label="Close Cart">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+        
+        <!-- Cart Shipping progression -->
+        <div class="shipping-progress-container">
+            <span class="shipping-progress-text" id="shipping-progress-text">Spend $300 for Free Shipping</span>
+            <div class="shipping-progress-bar">
+                <div class="shipping-progress-fill" id="shipping-progress-fill" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Cart items viewport -->
+        <div class="cart-drawer-items" id="cart-drawer-items">
+            <!-- Dynamic Cart Items Rendered Here -->
+            <div class="empty-cart-message">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                <p>YOUR CART IS CURRENTLY EMPTY</p>
+                <button class="btn btn-primary close-drawer-action" id="start-shopping-btn">START SHOPPING</button>
+            </div>
+        </div>
+
+        <div class="cart-drawer-footer" id="cart-drawer-footer">
+            <div class="cart-totals">
+                <div class="cart-total-row">
+                    <span>SUBTOTAL</span>
+                    <span id="cart-drawer-subtotal">$0.00</span>
+                </div>
+                <div class="cart-total-row shipping-row">
+                    <span>SHIPPING</span>
+                    <span id="cart-drawer-shipping">FREE OVER $300</span>
+                </div>
+            </div>
+            <div class="cart-drawer-actions">
+                <a href="#cart" class="btn btn-secondary btn-full close-drawer-action">VIEW BAG</a>
+                <a href="#checkout" class="btn btn-primary btn-full close-drawer-action">PROCEED TO CHECKOUT</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- SPA VIEWPORT -->
+    <main id="app-viewport">
+        <!-- Rendered dynamically by app.js router -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-newsletter">
+            <div class="footer-newsletter-content">
+                <h2>THE VINGHTWO LETTER</h2>
+                <p>Private previews, considered styling notes, and first access to new collections—delivered thoughtfully.</p>
+                <form id="newsletter-form" class="newsletter-form">
+                    <input type="email" id="newsletter-email" placeholder="ENTER YOUR EMAIL" required autocomplete="off">
+                    <button type="submit" class="newsletter-submit" aria-label="Subscribe">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="footer-main">
+            <div class="footer-col">
+                <a class="footer-logo" href="#home" aria-label="VINGHTWO home"><img src="logooo.png" alt="VINGHTWO Logo"></a>
+                <p class="footer-about-text">Modern womenswear defined by texture, confidence, and an enduring point of view.</p>
+                <div class="footer-socials">
+                    <a href="#" aria-label="Instagram">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    </a>
+                    <a href="#" aria-label="TikTok">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
+                    </a>
+                    <a href="#" aria-label="Pinterest">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22a9 9 0 0 1-2.36-10.43.75.75 0 0 1 1.34.68A7.5 7.5 0 1 0 12 4.5a.75.75 0 0 1 0-1.5 9 9 0 0 1 8 13.52 9 9 0 0 1-12 5.48z"></path></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>SHOP</h3>
+                <ul>
+                    <li><a href="#shop?category=women">WOMEN</a></li>
+                    <li><a href="#shop?category=outerwear">OUTERWEAR</a></li>
+                    <li><a href="#shop">ALL PIECES</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>CONTACT</h3>
+                <ul>
+                    <li><a href="#contact">CONTACT US</a></li>
+                    <li><a href="mailto:atelier@vinghtwo.com">ATELIER@VINGHTWO.COM</a></li>
+                    <li><a href="tel:+18008821009">+1 800 882 1009</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>THE STUDIO</h3>
+                <ul>
+                    <li><a href="#about">OUR STORY</a></li>
+                    <li><a href="#categories">COLLECTIONS</a></li>
+                    <li><a href="#shop">THE ARCHIVE</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 VINGHTWO. ALL RIGHTS RESERVED.</p>
+            <div class="footer-settings">
+                <span class="setting-item">UNITED STATES (USD $)</span>
+                <span class="setting-item">ENGLISH</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Supabase Backend (live products, auth, orders) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+
+    <!-- App Engine Script -->
+    <script src="app.js"></script>
+</body>
+</html>
